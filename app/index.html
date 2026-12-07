@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuestPay: quest bounties paid from the public leaderboard</title>
+<meta name="description" content="A quest bounty on GenLayer. A sponsor posts a goal checked against a public player profile or leaderboard page; validators read the page, quote the line that shows a player met it and pay the bounty. Nobody by the deadline: the sponsor is refunded.">
+<meta name="theme-color" content="#13161B">
+<link rel="stylesheet" href="app.css"><link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+.hero h1,.big,.dhead h2,.brand{text-transform:uppercase;letter-spacing:.01em;font-weight:800}
+.notice{margin-top:14px;padding:12px 16px;border:1px dashed var(--rule);font-size:15px;background:var(--sheet)}
+.notice b{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.quoted{margin:14px 0 0;padding:12px 16px;border-left:4px solid var(--blood);background:var(--sheet);font-style:italic}
+.quoted small{display:block;font:11px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.more{margin-top:12px}
+.goal{margin-top:12px;font:600 17px var(--text)}
+</style>
+</head><body>
+<header class="nav" id="nav"><div class="w">
+  <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="logo.svg#m"/></svg><span>Quest<em>Pay</em></span></a>
+  <nav><a href="#how">How it works</a><a href="#who">Who it's for</a><a href="#app">Quests</a><a href="#faq">FAQ</a><a href="https://github.com/cris-the-dev/genlayer-questpay#readme">Docs</a></nav>
+  <button id="connect" type="button">Connect wallet</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+  <div>
+    <span class="live">Live on GenLayer Testnet Bradbury</span>
+    <h1>Hit the goal. <em>The leaderboard pays.</em></h1>
+    <p class="lede">A sponsor posts a quest: reach 2000 rating, clear the season ladder's top 10, finish the speedrun under an hour. The bounty is locked with it, checked against a public player profile or leaderboard page on an approved game host. Players enrol under their in-game name. GenLayer validators read the page, quote the line that shows who met the goal and pay the bounty. Nobody by the deadline: the sponsor gets it back.</p>
+    <div class="cta"><a class="btn" href="#app">See quests</a><a class="btn ghost" href="#post">Post a quest</a></div>
+  </div>
+  <article class="proof" aria-label="Example: one quest paid">
+    <header><span>Quest #1 · questpay.cristhedev.com</span><span>reach 2000</span></header>
+    <div class="att ok"><b>Enrolled</b><code>3 players</code><p>Bounty 0.0002 GEN, free to enrol.</p></div>
+    <div class="att ok"><b>Met</b><code>2 at once</code><p>“2 Ana Torres 2060”</p></div>
+    <div class="att ok"><b>Paid</b><code>split</code><p>Two players met it at the same reading: 0.0001 GEN each.</p></div>
+    <footer><span class="stampmini">Paid</span><a href="#app">Open on-chain →</a></footer>
+  </article>
+</div></section>
+
+<div class="w"><div class="stats" id="stats">
+  <div class="stat"><b>–</b><span>Quests</span></div><div class="stat"><b>–</b><span>Completed</span></div>
+  <div class="stat"><b>–</b><span>Bounties (GEN)</span></div><div class="stat"><b>–</b><span>Paid (GEN)</span></div>
+</div></div>
+
+<section class="sec" id="how"><div class="w">
+  <p class="label">How it works</p>
+  <h2 class="big">The leaderboard is the referee.</h2>
+  <ol class="how wide">
+    <li><span>1</span><div><b>Post</b><p>The sponsor writes the goal, names the public page that will show it (a ladder, a profile, a speedrun board) on an approved game host, sets a deadline and sends the bounty.</p></div></li>
+    <li><span>2</span><div><b>Enrol</b><p>Players enrol free, one in-game name per address. Validators read the page first: a player it already shows meeting the goal cannot enrol.</p></div></li>
+    <li><span>3</span><div><b>Check</b><p>Anyone asks validators to read the page. The first time it shows an enrolled player meeting the goal, they agree on who, quote the line and pin the page's hash. Several at the same reading split the bounty.</p></div></li>
+    <li><span>4</span><div><b>Claim or close</b><p>Each winner is paid their share. Nobody by the deadline: closing reads the page one last time, then refunds the sponsor.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="who"><div class="w">
+  <p class="label">Who it's for</p>
+  <div class="two">
+    <div class="sheet"><h3 class="h">For players</h3><ul>
+      <li>The goal, the page and the bounty are locked before you play.</li>
+      <li>The line that shows you met it is quoted and the page hash is on-chain.</li>
+      <li>Free to enrol. Anyone can trigger the check and your payout.</li>
+    </ul></div>
+    <div class="sheet"><h3 class="h">For sponsors</h3><ul>
+      <li>Studios, streamers, clubs, guilds: reward a goal, not a promise.</li>
+      <li>No screenshots to judge, no payout spreadsheet.</li>
+      <li>Nobody makes it: the bounty comes back.</li>
+    </ul></div>
+  </div>
+  <div class="disc">
+    <div class="notice"><b>Pages no player writes</b>The page must be on a host the contract's owner approved as official. A page a player controls is refused.</div>
+    <div class="notice"><b>Names are first-come</b>A name can be enrolled once per quest. Enrol under the exact name the page shows.</div>
+    <div class="notice"><b>Honest limits</b>Validators read what the page shows when asked. A player who met the goal and dropped back before anyone checked is not seen; check early.</div>
+  </div>
+</div></section>
+
+<section class="sec" id="app"><div class="w">
+  <p class="label">Quests</p>
+  <h2 class="big">Every quest, read live from the contract.</h2>
+  <p id="status" class="status" hidden></p>
+  <div class="list" id="quests"><p class="empty">Reading the contract…</p></div>
+  <section id="detail" hidden></section>
+  <div id="post" class="postbox">
+    <details>
+      <summary>Post a quest</summary>
+      <form id="create">
+        <label>Quest title<input name="title" minlength="5" maxlength="120" required placeholder="Season 8: reach Diamond"></label>
+        <label>Goal, as the page will show it<input name="goal" minlength="8" maxlength="300" required placeholder="reach 2000 rating on the season 8 ladder"></label>
+        <label>The public page that shows it<input name="url" type="url" pattern="https://.{3,300}" required placeholder="https://game.example/ladder/season-8"></label>
+        <p class="hint">On an approved game host: <span id="sources">…</span>.</p>
+        <div class="row">
+          <label>Bounty (GEN)<input name="bounty" inputmode="decimal" required value="0.001"></label>
+          <label>Deadline (your local time)<input name="deadline" type="datetime-local" required></label>
+        </div>
+        <button type="submit">Post and lock the bounty</button>
+      </form>
+    </details>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w">
+  <p class="label">FAQ</p>
+  <div class="faq">
+    <details><summary>Who decides whether a player met the goal?</summary><p>The named page, read by GenLayer validators. Each one fetches it and lists the enrolled players it shows meeting the goal; a result counts only when they agree on who and find the quoted line in their own copy.</p></details>
+    <details><summary>What if two players meet it at once?</summary><p>Everyone meeting the goal at the same reading splits the bounty equally. After that the quest is closed.</p></details>
+    <details><summary>Can a player who already met the goal enrol?</summary><p>No. Enrolling reads the page first and refuses a player it already shows meeting the goal.</p></details>
+    <details><summary>What if nobody makes it?</summary><p>After the deadline, anyone closes the quest: validators read the page one last time, and if still nobody enrolled meets the goal, the bounty goes back to the sponsor. If the page cannot be read, nothing moves until it can.</p></details>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w"><div class="closing">
+  <div><h2 class="big">Bounties that pay themselves.</h2><p>Name the goal and the page, lock the bounty, and let consensus read the leaderboard.</p></div>
+  <a class="btn" href="#post">Post a quest</a>
+</div></div></section>
+</main>
+
+<script type="module">
+import { contract, wireWallet, send, status, gen, toWei, esc, short, $, EXPLORER, payingTx, finalizeTx } from "./gl.js";
+const ADDR = "0xA43283b302Df051Fd9e4433584D23C0c18aD3937";
+const db = contract(ADDR);
+const B = BigInt;
+let me = null, items = [], view = { id: null, entries: [], payouts: [], pnext: 0 };
+const when = (ts) => ts ? new Date(ts * 1000).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC" : "–";
+const addr = (a) => `<a class="mono" href="${EXPLORER}/address/${esc(a)}">${esc(short(a))}</a>${me && a.toLowerCase() === me.toLowerCase() ? " (you)" : ""}`;
+const cls = { OPEN: "", RESOLVED: "ok", VOID: "bad" };
+
+async function load(openId) {
+  try {
+    const all = [];
+    for (let s = 0; s !== null; ) { const r = await db.read("get_quests", [s, 50]); all.push(...r.items); s = r.next; }
+    items = all.reverse();
+    const sum = (f) => gen(items.reduce((t, m) => t + B(f(m)), 0n));
+    $("#stats").innerHTML = [[items.length, "Quests"], [items.filter((q) => q.status === "RESOLVED").length, "Completed"], [sum((q) => q.bounty), "Bounties (GEN)"], [sum((q) => q.status === "RESOLVED" ? q.paid : 0), "Paid (GEN)"]]
+      .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+    $("#quests").innerHTML = items.length ? items.map((q) => `<a class="item" href="#quest-${q.id}" data-id="${q.id}">
+      <div><b>${esc(q.title)}</b><small>#${q.id} · ${q.status === "RESOLVED" ? "met by " + esc(q.winners.join(", ")) : q.status.toLowerCase()} · ${q.players} players · ${gen(q.bounty)} GEN</small></div></a>`).join("")
+      : `<p class="empty">No quests yet.</p>`;
+    const h = location.hash.match(/^#quest-(\d+)$/), id = openId ?? (h ? Number(h[1]) : null);
+    if (items.length) await open(Number.isInteger(id) && items.some((q) => q.id === id) ? id : items[0].id);
+  } catch (e) {
+    $("#quests").innerHTML = `<p class="empty">Could not read the contract: ${esc(e.message)}</p>`;
+  }
+}
+async function morePayouts() { const r = await db.read("get_payouts", [view.pnext, 20, true]); view.payouts.push(...r.items); view.pnext = r.next; }
+async function open(id) {
+  view = { id, entries: [], payouts: [], pnext: 0 };
+  for (let s = 0; s !== null; ) { const r = await db.read("get_entries", [id, s, 50]); view.entries.push(...r.items); s = r.next; }
+  await morePayouts();
+  await show();
+}
+
+function actions(q, recov, now) {
+  if (!me) return `<p class="connect-hint">Connect a wallet to enrol, read the page or claim.</p>`;
+  const out = [], row = (hint, btn) => `<p class="hint">${hint}</p><div>${btn}</div>`;
+  const open = q.status === "OPEN" && now < q.deadline;
+  if (open)
+    out.push(`<form data-form="enrol" style="display:grid;gap:8px"><p class="hint">Free. Use the exact name the page shows. Validators read the page first: if it already shows you meeting the goal, you cannot enrol.</p>
+      <div class="row"><label>Your in-game name<input name="name" pattern="[A-Za-z0-9][A-Za-z0-9 ._'\\-]{1,31}" required placeholder="Ana Torres"></label><div style="align-self:end"><button>Enrol</button></div></div></form>`);
+  if (open && q.players) out.push(`<form data-form="check" class="row" style="align-items:end">${row("Ask validators to read the page now. Enrolled players it shows meeting the goal win the bounty.", `<button class="ghost">Read the page</button>`)}</form>`);
+  if (q.status === "OPEN" && now >= q.deadline) out.push(`<form data-form="close" class="row" style="align-items:end">${row("The deadline passed. Closing reads the page one last time; if nobody enrolled meets the goal, the bounty goes back to the sponsor.", `<button class="ghost">Close the quest</button>`)}</form>`);
+  if (B(recov) > 0n) out.push(`<form data-form="recover" class="row" style="align-items:end"><label>Recover ${gen(recov)} GEN from a failed transfer, to<input name="to" pattern="0x[0-9a-fA-F]{40}" value="${esc(me)}" required></label><div><button>Recover</button></div></form>`);
+  return out.length ? `<div style="display:grid;gap:16px;margin-top:20px">${out.join("")}</div>` : "";
+}
+
+// Whether an entry can be paid now.
+const claimable = (q, e) => q.status === "RESOLVED" && e.status === "ENROLLED" && B(e.prize) > 0n;
+
+function entries(q) {
+  if (!q.players) return `<p class="hint">No players yet.</p>`;
+  return `<div class="tbl"><table><tbody>${view.entries.map((e) => `<tr><td>${esc(e.name)} · ${addr(e.player)}${B(e.prize) > 0n ? ` · share ${gen(e.prize)} GEN` : ""}</td><td class="r">${e.status === "PAID" ? `paid ${gen(e.payout)} GEN` : me && claimable(q, e) ? `<button class="ghost" data-act="claim" data-arg="${e.id}">Pay share</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function ruling(q) {
+  if (q.status === "OPEN") return q.reason ? `<div class="notice"><b>Last reading: not met yet</b>${esc(q.reason)}</div>` : "";
+  if (q.status === "VOID") return `<div class="notice"><b>Void</b>Nobody enrolled met the goal by the deadline: the bounty went back to the sponsor.</div>`;
+  return `<div class="quoted"><small>Consensus: met by ${esc(q.winners.join(", "))} · page <span class="mono">${esc(q.page_hash.slice(0, 12))}…</span></small>“${esc(q.quote)}”</div>`;
+}
+
+async function show() {
+  const q = items.find((x) => x.id === view.id);
+  const recov = me ? await db.read("get_recoverable", [me]) : 0;
+  const el = $("#detail"), now = Math.floor(Date.now() / 1000);
+  el.hidden = false;
+  el.innerHTML = `<div class="dhead"><div><small>Quest #${q.id} · posted ${when(q.at)} by ${addr(q.sponsor)}</small><h2>${esc(q.title)} <span class="tag ${cls[q.status]}">${q.status.toLowerCase()}</span></h2>
+    <p class="goal">Goal: ${esc(q.goal)}</p>
+    <p>Checked on <a href="${esc(q.url)}" rel="noopener nofollow">this page ↗</a> on ${esc(q.source_name || q.source)}</p></div></div>
+    <div class="mini">
+      <div><span>Bounty</span><b>${gen(q.bounty)} GEN</b></div>
+      <div><span>Players</span><b>${q.players}</b></div>
+      <div><span>Deadline</span><b>${when(q.deadline)}</b></div>
+      <div><span>Paid</span><b>${gen(q.paid)} GEN</b></div>
+    </div>
+    ${ruling(q)}
+    <h3>Players</h3>
+    <p class="hint">Anyone can pay a winner its share; the money always goes to the player.</p>
+    ${entries(q)}
+    <h3>Unsettled transfers</h3>
+    <p class="hint">A payment is marked delivered or failed from its own transfer result, once the paying transaction is finalized. Anyone can settle.</p>
+    ${view.payouts.length ? `<div class="tbl"><table><tbody>${view.payouts.map((p) => `<tr><td class="num mut">#${p.id}</td><td>${esc(p.kind)}, ${gen(p.amount)} GEN to ${addr(p.to)}</td><td class="r">${me ? `<button class="ghost" data-act="settle_payout" data-arg="${p.id}">Settle</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`
+      : `<p class="hint">None${view.pnext !== null ? " in the range read so far" : ""}.</p>`}
+    ${view.pnext !== null ? `<button class="ghost more" data-act="more-payouts">More transfers</button>` : ""}
+    ${actions(q, recov, now)}`;
+  document.querySelectorAll("#quests .item").forEach((x) => x.toggleAttribute("aria-current", Number(x.dataset.id) === q.id));
+}
+
+async function settle(pid) {
+  const p = await db.read("get_payout", [pid]);
+  let tx = payingTx(ADDR, p.sender, p.at);
+  if (!tx) tx = prompt(`Payout #${pid} was created by a transaction from ${p.sender} at ${when(p.at)}. Paste that GenLayer transaction hash (0x…):`)?.trim();
+  if (!tx) return;
+  status(`Settle payout #${pid}: looking up the finalization of ${short(tx)}…`);
+  const fin = await finalizeTx(tx).catch(() => null);
+  if (!fin) return status(`Settle payout #${pid}: the paying transaction is not finalized yet (or not found). Try again later.`, true);
+  if (await send(db, `Settle payout #${pid}`, "settle_payout", [pid, tx, fin], 0n, async () => (await db.read("get_payout", [pid])).status !== "SENT")) load(view.id);
+}
+
+addEventListener("scroll", () => $("#nav").classList.toggle("scrolled", scrollY > 8), { passive: true });
+document.querySelectorAll('a[href="#post"]').forEach((a) => a.addEventListener("click", () => { $("#post details").open = true; }));
+$("#quests").addEventListener("click", (ev) => { const t = ev.target.closest(".item[data-id]"); if (t) { ev.preventDefault(); history.replaceState(null, "", `#quest-${t.dataset.id}`); open(Number(t.dataset.id)); $("#detail").scrollIntoView({ behavior: "smooth" }); } });
+$("#detail").addEventListener("click", async (ev) => {
+  const fn = ev.target.dataset?.act;
+  if (fn === "more-payouts") { await morePayouts(); return show(); }
+  if (fn === "settle_payout") return settle(Number(ev.target.dataset.arg));
+  if (fn === "claim") {
+    const e = view.entries.find((x) => x.id === Number(ev.target.dataset.arg));
+    if (await send(db, `Pay entry #${e.id}`, "claim", [e.id], 0n, async () => (await db.read("get_entry", [e.id])).status === "PAID", e.player)) load(view.id);
+  }
+});
+$("#detail").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, fn = f.dataset.form, id = view.id, q = items.find((x) => x.id === id);
+  try {
+    if (fn === "enrol") {
+      if (await send(db, "Enrol", "enrol", [id, f.name.value.trim()], 0n, async () => (await db.read("get_quest", [id])).players > q.players)) load(id);
+    } else if (fn === "check") {
+      if (await send(db, "Read the page", "check", [id], 0n, async () => true)) load(id);
+    } else if (fn === "close") {
+      // payee: the sponsor, refunded if nobody met the goal (see gl.js).
+      if (await send(db, "Close the quest", "close", [id], 0n, async () => (await db.read("get_quest", [id])).status !== "OPEN", q.sponsor)) load(id);
+    } else if (await send(db, "recover", "recover", [f.to.value], 0n, async () => B(await db.read("get_recoverable", [me])) === 0n, f.to.value)) load(id);
+  } catch (err) { status(err.message, true); }
+});
+$("#create").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, n = items.length, ts = (x) => Math.floor(new Date(x.value).getTime() / 1000);
+  try {
+    const args = [f.title.value.trim(), f.goal.value.trim(), f.url.value.trim(), ts(f.deadline)];
+    if (await send(db, "Post quest", "post_quest", args, toWei(f.bounty.value), async () => (await db.read("get_quests", [0, 1])).total === n + 1)) { f.reset(); load(n); }
+  } catch (err) { status(err.message, true); }
+});
+wireWallet((a) => { me = a; if (view.id !== null) show(); });
+db.read("get_sources", []).then((s) => { document.getElementById("sources").textContent = Object.entries(s).map(([h, n]) => `${n} (${h})`).join(", ") || "none yet"; }).catch(() => {});
+load();
+</script>
+<footer><div class="w">
+  <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="logo.svg#m"/></svg><span>Quest<em>Pay</em></span></a>
+  <nav><a href="https://github.com/cris-the-dev/genlayer-questpay#readme">Docs</a><a href="https://github.com/cris-the-dev/genlayer-questpay">GitHub</a><a href="https://explorer-bradbury.genlayer.com/address/0xA43283b302Df051Fd9e4433584D23C0c18aD3937">Contract</a><a href="https://genlayer.com">Built on GenLayer</a></nav>
+</div></footer>
+</body></html>
